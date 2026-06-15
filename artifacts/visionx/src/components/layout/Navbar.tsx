@@ -29,15 +29,19 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border py-3"
+          ? "bg-background/90 backdrop-blur-md border-b border-border py-3"
           : "bg-transparent py-5"
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center font-display font-bold text-lg text-white group-hover:scale-105 transition-transform">
-            VX
-          </div>
+        <a href="#" className="flex items-center gap-3 group">
+          <motion.div
+            whileHover={{ scale: 1.08 }}
+            transition={{ type: "spring", stiffness: 400 }}
+            className="w-10 h-10 rounded-xl overflow-hidden border-2 border-primary/50 shadow-[0_0_12px_rgba(59,130,246,0.4)] flex-shrink-0"
+          >
+            <img src="/logo.jpg" alt="VisionX Logo" className="w-full h-full object-cover" />
+          </motion.div>
           <span className="font-display font-bold text-xl tracking-tight hidden sm:block">
             Vision<span className="text-primary">X</span>
           </span>
@@ -50,7 +54,7 @@ export default function Navbar() {
               <li key={link.name}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
                 >
                   {link.name}
                 </a>
@@ -59,7 +63,7 @@ export default function Navbar() {
           </ul>
           <div className="h-4 w-px bg-border"></div>
           <Button variant="ghost" size="icon" asChild className="rounded-full hover:text-primary">
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/company/visionx-nexus/" target="_blank" rel="noreferrer">
               <Linkedin className="w-5 h-5" />
             </a>
           </Button>
@@ -86,9 +90,14 @@ export default function Navbar() {
             className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xl border-b border-border flex flex-col md:hidden"
           >
             <div className="p-4 flex justify-between items-center border-b border-border/50">
-              <span className="font-display font-bold text-xl">
-                Vision<span className="text-primary">X</span>
-              </span>
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl overflow-hidden border-2 border-primary/50">
+                  <img src="/logo.jpg" alt="VisionX" className="w-full h-full object-cover" />
+                </div>
+                <span className="font-display font-bold text-xl">
+                  Vision<span className="text-primary">X</span>
+                </span>
+              </div>
               <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
                 <X className="w-6 h-6" />
               </Button>
@@ -106,7 +115,7 @@ export default function Navbar() {
               ))}
               <div className="mt-auto pt-8 border-t border-border/50">
                 <Button className="w-full gap-2" size="lg" asChild>
-                  <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+                  <a href="https://www.linkedin.com/company/visionx-nexus/" target="_blank" rel="noreferrer">
                     <Linkedin className="w-5 h-5" />
                     Connect on LinkedIn
                   </a>
